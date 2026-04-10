@@ -1,0 +1,70 @@
+<%@ page import="java.util.*" %>
+<%!
+    public LinkedHashMap<String, String[]> getExamQuestions() {
+        LinkedHashMap<String, String[]> questions = new LinkedHashMap<String, String[]>();
+
+        questions.put("q1", new String[] {
+            "Which tag is used to include Java code inside JSP?",
+            "<% %>",
+            "<java>",
+            "<scriptlet>",
+            "<jsp:java>"
+        });
+
+        questions.put("q2", new String[] {
+            "Which protocol is primarily used for web communication?",
+            "FTP",
+            "SMTP",
+            "HTTP",
+            "SSH"
+        });
+
+        questions.put("q3", new String[] {
+            "Which CSS property controls text size?",
+            "font-style",
+            "font-size",
+            "text-transform",
+            "line-height"
+        });
+
+        questions.put("q4", new String[] {
+            "Which method is used to start a session in JSP/Servlet?",
+            "request.getSession()",
+            "response.openSession()",
+            "session.begin()",
+            "page.createSession()"
+        });
+
+        questions.put("q5", new String[] {
+            "Which HTML input type hides typed characters?",
+            "text",
+            "hidden",
+            "password",
+            "masked"
+        });
+
+        return questions;
+    }
+
+    public LinkedHashMap<String, String> getCorrectAnswers() {
+        LinkedHashMap<String, String> answers = new LinkedHashMap<String, String>();
+        answers.put("q1", "A");
+        answers.put("q2", "C");
+        answers.put("q3", "B");
+        answers.put("q4", "A");
+        answers.put("q5", "C");
+        return answers;
+    }
+
+    public String answerToText(String answerKey, String[] questionData) {
+        if (answerKey == null || questionData == null || questionData.length < 5) {
+            return "Not Answered";
+        }
+
+        if ("A".equals(answerKey)) return questionData[1];
+        if ("B".equals(answerKey)) return questionData[2];
+        if ("C".equals(answerKey)) return questionData[3];
+        if ("D".equals(answerKey)) return questionData[4];
+        return "Not Answered";
+    }
+%>
