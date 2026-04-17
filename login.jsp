@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" import="java.util.*" %>
+<%@ page import="java.sql.SQLException" %>
+<%@ page import="java.lang.ClassNotFoundException" %>
 <%@ include file="DBConnection.jsp" %>
 <%
     if (session.getAttribute("userEmail") != null) {
@@ -25,6 +27,10 @@
                     response.sendRedirect("dashboard.jsp");
                     return;
                 }
+            } catch (ClassNotFoundException e) {
+                error = "MySQL JDBC driver not found. Add mysql-connector-j.jar to Tomcat lib and restart server.";
+            } catch (SQLException e) {
+                error = "Database error: " + e.getMessage();
             } catch (Exception e) {
                 error = "Database connection error. Please try again.";
             }

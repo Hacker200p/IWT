@@ -12,23 +12,23 @@
 <div class="bg-orb orb-two"></div>
 
 <div class="auth-page">
-    <form class="login-card" action="#" method="post">
+    <form class="login-card" action="register.jsp" method="post">
         <h2>Register</h2>
 
-        <label for="full-name">Full Name</label>
-        <input id="full-name" type="text" placeholder="Your full name" required>
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" placeholder="Your full name" required>
 
         <label for="email">Email</label>
-        <input id="email" type="email" placeholder="you@example.com" required>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
 
         <label for="phone">Phone Number</label>
-        <input id="phone" type="text" placeholder="Enter phone number" required>
+        <input id="phone" name="phone" type="text" placeholder="Enter phone number" required>
 
         <label for="password">Password</label>
-        <input id="password" type="password" placeholder="Create password" required>
+        <input id="password" name="password" type="password" placeholder="Create password" required>
 
-        <label for="confirm-password">Confirm Password</label>
-        <input id="confirm-password" type="password" placeholder="Re-enter password" required>
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" required>
 
         <button class="login-btn" type="submit">Create Account</button>
 

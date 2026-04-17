@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" import="java.util.*" %>
+<%@ page import="java.sql.SQLException" %>
+<%@ page import="java.lang.ClassNotFoundException" %>
 <%@ include file="DBConnection.jsp" %>
 <%
     String error = "";
@@ -27,8 +29,21 @@
                 } else {
                     error = "Registration failed. Please try again.";
                 }
+            } catch (ClassNotFoundException e) {
+                error = "MySQL JDBC driver not found. Add mysql-connector-j.jar to Tomcat lib and restart server.";
+            } catch (SQLException e) {
+                String sqlState = e.getSQLState();
+                if ("42000".equals(sqlState) || "42S02".equals(sqlState)) {
+                    error = "Database schema is missing. Please run database-schema.sql first.";
+                } else if ("28000".equals(sqlState)) {
+                    error = "Database credentials are invalid. Check DBConnection.jsp settings.";
+                } else if ("23000".equals(sqlState)) {
+                    error = "An account with this email already exists.";
+                } else {
+                    error = "Database error: " + e.getMessage();
+                }
             } catch (Exception e) {
-                error = "Database error: " + e.getMessage();
+                error = "Unexpected error: " + e.getMessage();
             }
         }
     }
@@ -48,7 +63,7 @@
 
 <div class="auth-page">
     <form class="login-card" action="register.jsp" method="post">
-        <h2>Create Account</h2>
+        <h2>Create Account Test</h2>
 
         <% if (!error.isEmpty()) { %>
             <p class="form-error"><%= error %></p>

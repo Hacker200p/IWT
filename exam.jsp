@@ -94,7 +94,7 @@
             <div class="timer-box">Time Left: <span id="timer"><%= remainingSeconds %></span> sec</div>
         </section>
 
-        <form id="examForm" class="exam-form" action="exam.jsp" method="post">
+        <form id="examForm" class="exam-form" action="exam.jsp" method="post" target="_blank">
             <% int i = 1; %>
             <% for (Map.Entry<String, String[]> entry : questions.entrySet()) {
                 String qKey = entry.getKey();

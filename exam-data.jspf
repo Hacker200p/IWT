@@ -1,70 +1,79 @@
-<%@ page import="java.util.*" %>
+<%@ page import="java.util.LinkedHashMap" %>
 <%!
-    public LinkedHashMap<String, String[]> getExamQuestions() {
+    public static LinkedHashMap<String, String[]> getExamQuestions() {
         LinkedHashMap<String, String[]> questions = new LinkedHashMap<String, String[]>();
 
         questions.put("q1", new String[] {
-            "Which tag is used to include Java code inside JSP?",
-            "<% %>",
-            "<java>",
-            "<scriptlet>",
-            "<jsp:java>"
+            "Which JSP implicit object is used to store data across multiple requests for a user?",
+            "request",
+            "session",
+            "application",
+            "out"
         });
 
         questions.put("q2", new String[] {
-            "Which protocol is primarily used for web communication?",
-            "FTP",
-            "SMTP",
-            "HTTP",
-            "SSH"
+            "Which SQL statement is used to retrieve data from a table?",
+            "UPDATE",
+            "DELETE",
+            "INSERT",
+            "SELECT"
         });
 
         questions.put("q3", new String[] {
-            "Which CSS property controls text size?",
-            "font-style",
-            "font-size",
-            "text-transform",
-            "line-height"
+            "Which HTML tag is used to create a hyperlink?",
+            "<link>",
+            "<a>",
+            "<href>",
+            "<url>"
         });
 
         questions.put("q4", new String[] {
-            "Which method is used to start a session in JSP/Servlet?",
-            "request.getSession()",
-            "response.openSession()",
-            "session.begin()",
-            "page.createSession()"
+            "Which CSS property controls the text color?",
+            "font-style",
+            "background-color",
+            "color",
+            "text-align"
         });
 
         questions.put("q5", new String[] {
-            "Which HTML input type hides typed characters?",
-            "text",
-            "hidden",
-            "password",
-            "masked"
+            "What is the default HTTP method when submitting a form without specifying method?",
+            "PUT",
+            "POST",
+            "GET",
+            "DELETE"
         });
 
         return questions;
     }
 
-    public LinkedHashMap<String, String> getCorrectAnswers() {
+    public static LinkedHashMap<String, String> getCorrectAnswers() {
         LinkedHashMap<String, String> answers = new LinkedHashMap<String, String>();
-        answers.put("q1", "A");
-        answers.put("q2", "C");
+        answers.put("q1", "B");
+        answers.put("q2", "D");
         answers.put("q3", "B");
-        answers.put("q4", "A");
+        answers.put("q4", "C");
         answers.put("q5", "C");
         return answers;
     }
 
-    public String answerToText(String answerKey, String[] questionData) {
-        if (answerKey == null || questionData == null || questionData.length < 5) {
-            return "Not Answered";
+    public static String answerToText(String option, String[] questionData) {
+        if (option == null || questionData == null || questionData.length < 5) {
+            return "";
         }
 
-        if ("A".equals(answerKey)) return questionData[1];
-        if ("B".equals(answerKey)) return questionData[2];
-        if ("C".equals(answerKey)) return questionData[3];
-        if ("D".equals(answerKey)) return questionData[4];
-        return "Not Answered";
+        if ("A".equals(option)) {
+            return questionData[1];
+        }
+        if ("B".equals(option)) {
+            return questionData[2];
+        }
+        if ("C".equals(option)) {
+            return questionData[3];
+        }
+        if ("D".equals(option)) {
+            return questionData[4];
+        }
+
+        return "";
     }
 %>
